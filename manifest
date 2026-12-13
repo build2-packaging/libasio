@@ -6,6 +6,8 @@ summary: Cross-platform C++ library for asynchronous network programming
 license: BSL-1.0 ; Boost Software License 1.0.
 description-file: README
 package-description-file: PACKAGE-README.md
+changes-file: history.qbk
+changes-type: text/plain
 url: https://think-async.com/Asio/
 src-url: https://github.com/chriskohlhoff/asio/
 package-url: https://github.com/build2-packaging/libasio/

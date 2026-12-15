@@ -3,7 +3,12 @@ import! [metadata, rule_hint=cxx.link] asio = libasio%lib{asio}
 exe{driver}: cxx{driver} $asio
 
 if ($cxx.target.class == 'windows')
-  cxx.poptions += -D_WIN32_WINNT=0x0601
+{
+  # Same default as the library, unless the configuration chose a version.
+  #
+  if! $regex.find_match($cc.poptions $cxx.poptions, '[-/]D_WIN32_WINNT(=.*)?')
+    cxx.poptions += -D_WIN32_WINNT=0x0601
+}
 
 if $($asio: libasio.ssl)
   cxx.poptions += "-DLIBASIO_TESTS_SSL_ENABLED"

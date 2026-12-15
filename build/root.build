@@ -17,3 +17,34 @@ test.target = $cxx.target
 # If true, enable SSL support.
 #
 config [bool] config.libasio.ssl ?= false
+
+# Each of these maps to the ASIO_* macro of the same name (for example,
+# config.libasio.no_typeid to ASIO_NO_TYPEID). They change the ABI, so the
+# library and every client that includes its headers must be built with the
+# same values. A client that defines one of these macros itself (say, before
+# including asio.hpp) no longer matches the built library, and fails to link or
+# breaks at runtime. They are therefore configured here, and if one is set, the
+# library is built with its macro and exports it.
+#
+# They default to upstream's behavior, which is to leave the macro undefined.
+#
+config [bool]   config.libasio.disable_std_atomic_wait    ?= false
+config [bool]   config.libasio.disable_windows_srwlock    ?= false
+config [bool]   config.libasio.disable_iocp               ?= false
+config [bool]   config.libasio.disable_epoll              ?= false
+config [bool]   config.libasio.disable_eventfd            ?= false
+config [bool]   config.libasio.disable_timerfd            ?= false
+config [bool]   config.libasio.disable_futex              ?= false
+config [bool]   config.libasio.disable_kqueue             ?= false
+config [bool]   config.libasio.disable_dev_poll           ?= false
+config [bool]   config.libasio.disable_threads            ?= false
+config [bool]   config.libasio.disable_inline_variables   ?= false
+config [bool]   config.libasio.no_typeid                  ?= false
+config [bool]   config.libasio.no_deprecated              ?= false
+config [bool]   config.libasio.no_ts_executors            ?= false
+config [bool]   config.libasio.use_ts_executor_as_default ?= false
+config [bool]   config.libasio.enable_handler_tracking    ?= false
+config [bool]   config.libasio.enable_buffer_debugging    ?= false
+config [bool]   config.libasio.disable_buffer_debugging   ?= false
+config [bool]   config.libasio.enable_version_namespace   ?= false
+config [string] config.libasio.version_namespace          ?= [null]
